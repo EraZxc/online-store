@@ -3,10 +3,12 @@ package com.example.onlinestore.service;
 
 import com.example.onlinestore.model.Product;
 import com.example.onlinestore.repository.ProductRepository;
+import org.apache.coyote.Response;
+import org.springframework.data.domain.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
-
+import org.springframework.data.domain.Sort;
 import java.util.List;
 
 @Service
@@ -18,7 +20,7 @@ public class ProductService {
         this.productRepository = productRepository;
     }
 
-//GETALL
+//GET ALL
     public List<Product> getAllProducts() {
         return productRepository.findAll();
     }
@@ -72,6 +74,50 @@ public class ProductService {
         );
     }
 
+    // Pagination + Sorting
+    public Page<Product> getProductsPage(
+            int page,
+            int size,
+            String sortBy,
+            String direction
+    ) {
+        if (page < 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Page cannot be negative"
+            );
+        }
+        if (size < 1 || size > 100) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Size must be between 1 and 100"
+            );
+        }
+        if (sortBy == null ||
+                !List.of("id", "name", "price", "category").contains(sortBy)) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Invalid sort field"
+            );
+        }
+        Sort.Direction sortDirection;
+
+        try {
+            sortDirection = Sort.Direction.fromString(direction);
+        } catch (IllegalArgumentException | NullPointerException e) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Direction must be asc or desc"
+            );
+        }
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by(sortDirection, sortBy)
+        );
+        return productRepository.findAll(pageable);
+    }
 
 
 }

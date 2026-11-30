@@ -3,6 +3,7 @@ package com.example.onlinestore.controller;
 
 import com.example.onlinestore.model.Product;
 import com.example.onlinestore.service.ProductService;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,6 +13,8 @@ import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.RequestBody;
 import com.example.onlinestore.dto.ProductRequest;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.data.domain.Page;
+
 
 import java.util.List;
 
@@ -89,6 +92,21 @@ public ProductResponse getProductById(@PathVariable Long id) {
     public List<Product> filterProducts(@RequestParam String category, @RequestParam double minPrice, @RequestParam double maxPrice){
         return productService.findByCategoryAndPriceRange();
 }
+    // Pagination + Sorting
+    @GetMapping("/page")
+    public Page<Product> getProductsPage(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "price") String sortBy,
+            @RequestParam(defaultValue = "asc") String direction
+    ) {
+        return productService.getProductsPage(
+                page,
+                size,
+                sortBy,
+                direction
+        );
+    }
 
 
 }
