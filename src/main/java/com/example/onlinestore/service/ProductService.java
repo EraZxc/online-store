@@ -65,6 +65,12 @@ public class ProductService {
     public List<Product> searchPrices(double min, double max){
         return productRepository.findByPriceBetween(min, max);
     }
+    public List<Product> findByCategoryAndPriceRange(){
+        return productRepository.findByCategoryAndPriceRange( "Smartphones",
+                100000,
+                500000
+        );
+    }
 
 
 

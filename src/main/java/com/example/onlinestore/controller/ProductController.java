@@ -84,4 +84,11 @@ public ProductResponse getProductById(@PathVariable Long id) {
     public List<Product> searchPrices(@RequestParam double min, @RequestParam double max){
         return productService.searchPrices(min, max);
 }
+
+@GetMapping("/filter")
+    public List<Product> filterProducts(@RequestParam String category, @RequestParam double minPrice, @RequestParam double maxPrice){
+        return productService.findByCategoryAndPriceRange();
+}
+
+
 }
