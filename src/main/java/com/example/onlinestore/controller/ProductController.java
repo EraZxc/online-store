@@ -51,7 +51,7 @@ public ProductResponse getProductById(@PathVariable Long id) {
             product.getCategory());
 }
 
-    @PostMapping
+@PostMapping
     public Product createProduct(@Valid @RequestBody ProductRequest request) {
 
         Product product = new Product();
@@ -65,14 +65,13 @@ public ProductResponse getProductById(@PathVariable Long id) {
 @PutMapping("/{id}")
     public Product updateProduct(
             @PathVariable Long id,
-            @RequestBody Product product) {
-        return productService.updateProduct(id, product.getName(), product.getPrice(),product.getCategory());
-
-}
+            @RequestBody Product updatedProduct
+    ){
+        return productService.updateProduct(id, updatedProduct);
+    }
 @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteProduct(
-            @PathVariable Long id) {
-         productService.deleteProduct(id);
+    public ResponseEntity<Void> deleteProduct(@PathVariable Long id){
+        productService.deleteProduct(id);
         return ResponseEntity.noContent().build();
 }
 @GetMapping("/search")
@@ -93,7 +92,7 @@ public ProductResponse getProductById(@PathVariable Long id) {
         return productService.findByCategoryAndPriceRange();
 }
     // Pagination + Sorting
-    @GetMapping("/page")
+@GetMapping("/page")
     public Page<Product> getProductsPage(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
@@ -107,6 +106,9 @@ public ProductResponse getProductById(@PathVariable Long id) {
                 direction
         );
     }
+
+
+
 
 
 }

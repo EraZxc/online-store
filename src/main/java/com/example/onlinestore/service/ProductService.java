@@ -3,6 +3,7 @@ package com.example.onlinestore.service;
 
 import com.example.onlinestore.model.Product;
 import com.example.onlinestore.repository.ProductRepository;
+import jakarta.transaction.Transactional;
 import org.apache.coyote.Response;
 import org.springframework.data.domain.*;
 import org.springframework.http.HttpStatus;
@@ -49,15 +50,15 @@ public class ProductService {
         return productRepository.save(product);
     }
 //DELETE
-    public void deleteProduct(Long id) {
-        if (!productRepository.existsById(id)) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND, "Product not found"
-            );
-        }
-
-        productRepository.deleteById(id);
+@Transactional
+public void deleteProduct(Long id){
+    if ((!productRepository.existsById(id))){
+        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found");
     }
+    productRepository.deleteById(id);
+}
+
+
     public List<Product> searchProducts(String name){
         return productRepository.findByNameContainingIgnoreCase(name);
     }
@@ -118,6 +119,17 @@ public class ProductService {
         );
         return productRepository.findAll(pageable);
     }
+@Transactional
+    public Product updateProduct(Long id, Product updatedProduct) {
+        Product product = productRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Product not found"));
+        product.setName(updatedProduct.getName());
+        product.setPrice(updatedProduct.getPrice());
+        product.setCategory(updatedProduct.getCategory());
+
+        return product;
+}
+
+
 
 
 }
