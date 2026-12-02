@@ -21,4 +21,11 @@ public class AuthController {
                 request.get("password")
         );
     }
+    @GetMapping("/me")
+    public String me(
+            @org.springframework.security.core.annotation.AuthenticationPrincipal
+            com.example.onlinestore.model.User user
+    ){
+        return "You are logged in as " + user.getUsername();
+    }
 }
