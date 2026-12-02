@@ -31,6 +31,7 @@ public class SecurityConfig {
                                 "/api/products",
                                 "/api/products/**")
                         .permitAll()
+                        .requestMatchers("/api/auth/register").permitAll()
 
                         .requestMatchers(HttpMethod.POST,
                                 "/api/products",
@@ -44,6 +45,7 @@ public class SecurityConfig {
                                 "/api/products/**")
                         .hasRole("ADMIN")
                         .anyRequest().authenticated()
+
                 )
 
         .httpBasic(Customizer.withDefaults());
