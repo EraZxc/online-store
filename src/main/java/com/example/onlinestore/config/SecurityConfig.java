@@ -38,23 +38,22 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET,
                                 "/api/products",
-                                "/api/products/**")
-                        .permitAll()
-                        .requestMatchers("/api/auth/register").permitAll()
-                        .requestMatchers("/api/auth/login").permitAll()
-                        .requestMatchers("/api/auth/**").permitAll()
+                                "/api/products/**").permitAll()
+                        .requestMatchers("/api/auth/register",
+                        ("/api/auth/login"),
+                        ("/api/auth/refresh")).permitAll()
 
                         .requestMatchers(HttpMethod.POST,
                                 "/api/products",
-                                "/api/products/**" )
-                        .hasRole("ADMIN")
+                                "/api/products/**"
+                        ).hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT,
-                                "/api/products/**")
-                        .hasRole("ADMIN")
+                                "/api/products/**"
+                        ).hasRole("ADMIN")
 
                         .requestMatchers(HttpMethod.DELETE,
-                                "/api/products/**")
-                        .hasRole("ADMIN")
+                                "/api/products/**"
+                        ).hasRole("ADMIN")
                         .anyRequest().authenticated())
                         .addFilterBefore(
                                 jwtAuthenticationFilter,
