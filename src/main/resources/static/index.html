@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <title>Nord — Online Store</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Nord — главная"><span class="brand-mark">N</span><span>NORD<span class="brand-dot">.</span></span></a>
+    <nav class="main-nav">
+      <a class="nav-link active" href="#catalog">Каталог</a>
+      <a class="nav-link" href="#about">О магазине</a>
+    </nav>
+    <div class="header-actions">
+      <span id="user-label" class="user-label"></span>
+      <button id="login-open" class="button button-ghost">Войти</button>
+      <button id="logout-button" class="button button-ghost hidden">Выйти</button>
+      <button id="register-open" class="button button-primary">Создать аккаунт</button>
+      <button id="mobile-menu" class="icon-button" aria-label="Открыть меню">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> ТЕХНОЛОГИИ ДЛЯ КАЖДОГО ДНЯ</div>
+        <h1>Техника, которая<br><span>работает на тебя.</span></h1>
+        <p>Выбирай устройства для работы, творчества и жизни. Только нужное — ничего лишнего.</p>
+        <a class="button button-primary hero-button" href="#catalog">Перейти в каталог <span>↗</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-glow"></div>
+        <div class="device device-laptop"><div class="laptop-screen"><div class="screen-orb"></div><span>N</span></div><div class="laptop-base"></div></div>
+        <div class="device device-phone"><div class="phone-screen"><div class="phone-camera"></div><div class="phone-wallpaper"></div></div></div>
+        <div class="art-caption"><span class="caption-dot"></span> CURATED TECH / 2026</div>
+      </div>
+      <div class="hero-bottom"><span>01 / 03</span><span class="hero-bottom-line"></span><span>ОТКРОЙ СВОИ ВОЗМОЖНОСТИ</span></div>
+    </section>
+
+    <section id="catalog" class="catalog-section">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> ВЫБИРАЙ СВОЁ</div><h2>Каталог <span>товаров</span></h2></div>
+        <p class="section-note">Подборка устройств, которые делают повседневные задачи проще.</p>
+      </div>
+
+      <div class="catalog-toolbar">
+        <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Найти товар..." autocomplete="off"></label>
+        <select id="category-filter" aria-label="Фильтр по категории"><option value="">Все категории</option></select>
+        <select id="sort-select" aria-label="Сортировка">
+          <option value="default">Сначала популярные</option>
+          <option value="price-asc">Сначала дешевле</option>
+          <option value="price-desc">Сначала дороже</option>
+          <option value="name-asc">По названию</option>
+        </select>
+      </div>
+      <div class="catalog-admin-bar"><button id="add-product-button" class="button button-primary hidden">＋ Добавить товар</button></div>
+
+      <div id="catalog-status" class="status-line">Загружаем каталог...</div>
+      <div id="products-grid" class="products-grid"></div>
+      <div id="empty-state" class="empty-state hidden"><div class="empty-icon">⌕</div><h3>Ничего не найдено</h3><p>Попробуй изменить запрос или категорию.</p></div>
+    </section>
+
+    <section id="about" class="about-strip">
+      <div><div class="eyebrow"><span class="eyebrow-line"></span> NORD STORE</div><h2>Меньше шума.<br><span>Больше технологий.</span></h2></div>
+      <p>Этот магазин — твой проект на Spring Boot. Каталог загружается из backend API, а действия пользователей проходят через твою систему авторизации.</p>
+      <span class="about-symbol">N.</span>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="/"><span class="brand-mark">N</span><span>NORD<span class="brand-dot">.</span></span></a><span>© 2026 NORD STORE</span><span>BUILT WITH SPRING BOOT</span></footer>
+
+  <!-- Auth modal -->
+  <div id="auth-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="modal-backdrop" data-close="auth"></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close="auth" aria-label="Закрыть">×</button>
+      <div class="eyebrow"><span class="eyebrow-line"></span> NORD ACCOUNT</div>
+      <h2 id="auth-title">С возвращением</h2>
+      <p id="auth-subtitle" class="modal-subtitle">Войди, чтобы продолжить.</p>
+      <div class="auth-tabs"><button id="tab-login" class="auth-tab active">Вход</button><button id="tab-register" class="auth-tab">Регистрация</button></div>
+      <form id="auth-form">
+        <label class="field-label">Имя пользователя<input id="auth-username" name="username" required minlength="3" autocomplete="username" placeholder="Например, erasyl"></label>
+        <label class="field-label">Пароль<input id="auth-password" name="password" type="password" required minlength="6" autocomplete="current-password" placeholder="••••••••"></label>
+        <button id="auth-submit" class="button button-primary button-wide" type="submit">Войти <span>↗</span></button>
+        <p id="auth-message" class="form-message" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Product editor -->
+  <div id="product-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+    <div class="modal-backdrop" data-close="product"></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close="product" aria-label="Закрыть">×</button>
+      <div class="eyebrow"><span class="eyebrow-line"></span> ADMIN TOOLS</div>
+      <h2 id="product-modal-title">Новый товар</h2>
+      <p class="modal-subtitle">Изменения будут отправлены в Spring Boot API.</p>
+      <form id="product-form">
+        <input id="product-id" type="hidden">
+        <label class="field-label">Название<input id="product-name" required maxlength="120" placeholder="Например, iPhone 16"></label>
+        <label class="field-label">Категория<input id="product-category" required maxlength="80" placeholder="Например, Smartphones"></label>
+        <label class="field-label">Цена, ₸<input id="product-price" type="number" min="0" step="0.01" required placeholder="450000"></label>
+        <button id="product-submit" class="button button-primary button-wide" type="submit">Сохранить товар <span>↗</span></button>
+        <p id="product-message" class="form-message" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
