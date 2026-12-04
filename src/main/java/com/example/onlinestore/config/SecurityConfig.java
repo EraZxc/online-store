@@ -32,21 +32,27 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(csrf -> csrf.disable())
-                .sessionManagement(session -> session.sessionCreationPolicy
-                        (SessionCreationPolicy.STATELESS))
-                
+                .sessionManagement(session ->
+                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+                )
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(
+                                "/api/auth/register",
+                                "/api/auth/login",
+                                "/api/auth/refresh",
+                                "/api/auth/logout"
+                        ).permitAll()
+
                         .requestMatchers(HttpMethod.GET,
                                 "/api/products",
-                                "/api/products/**").permitAll()
-                        .requestMatchers("/api/auth/register",
-                        ("/api/auth/login"),
-                        ("/api/auth/refresh")).permitAll()
+                                "/api/products/**"
+                        ).permitAll()
 
                         .requestMatchers(HttpMethod.POST,
                                 "/api/products",
                                 "/api/products/**"
                         ).hasRole("ADMIN")
+
                         .requestMatchers(HttpMethod.PUT,
                                 "/api/products/**"
                         ).hasRole("ADMIN")
@@ -54,19 +60,16 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.DELETE,
                                 "/api/products/**"
                         ).hasRole("ADMIN")
-                        .anyRequest().authenticated())
-                        .addFilterBefore(
-                                jwtAuthenticationFilter,
-                                UsernamePasswordAuthenticationFilter.class
-                        );
 
-
-
-
+                        .anyRequest().authenticated()
+                )
+                .addFilterBefore(
+                        jwtAuthenticationFilter,
+                        UsernamePasswordAuthenticationFilter.class
+                );
 
         return http.build();
     }
-
 
     @Bean
     public PasswordEncoder passwordEncoder() {

@@ -38,4 +38,9 @@ public class AuthController {
         );
         return Map.of("accessToken", newAccessToken);
     }
+    @PostMapping("/logout")
+    public String logout(@RequestBody Map<String, String> request){
+        authService.logout(request.get("refreshToken"));
+        return "Logout successful";
+    }
 }
