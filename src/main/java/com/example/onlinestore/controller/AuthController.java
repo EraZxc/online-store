@@ -2,6 +2,7 @@ package com.example.onlinestore.controller;
 import com.example.onlinestore.service.AuthService;
 import org.springframework.web.bind.annotation.*;
 import java.util.Map;
+import com.example.onlinestore.dto.AuthResponse;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -14,7 +15,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public String login(@RequestBody Map<String, String> request) {
+    public AuthResponse login(@RequestBody Map<String, String> request) {
 
         return authService.login(
                 request.get("username"),
@@ -27,5 +28,14 @@ public class AuthController {
             com.example.onlinestore.model.User user
     ){
         return "You are logged in as " + user.getUsername();
+    }
+    @PostMapping("/refresh")
+    public Map<String, String> refresh(
+            @RequestBody Map<String, String> request
+    ){
+        String newAccessToken = authService.refreshAccessToken(
+                request.get("refreshToken")
+        );
+        return Map.of("accessToken", newAccessToken);
     }
 }
