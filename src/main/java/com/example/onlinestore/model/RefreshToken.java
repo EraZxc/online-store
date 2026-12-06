@@ -54,6 +54,4 @@ public class RefreshToken {
     public void setRevoked(boolean revoked){
         this.revoked = revoked;
     }
-
-
 }
