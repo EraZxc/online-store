@@ -11,11 +11,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.data.domain.Sort;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Service
 public class ProductService {
-
+    private static final Logger log = LoggerFactory.getLogger(ProductService.class);
     private final ProductRepository productRepository;
+
 //Constructor
     public ProductService(ProductRepository productRepository) {
         this.productRepository = productRepository;
@@ -23,6 +26,7 @@ public class ProductService {
 
 //GET ALL
     public List<Product> getAllProducts() {
+        log.info("Fetching all products");
         return productRepository.findAll();
     }
 //GET BY ID
@@ -128,8 +132,4 @@ public void deleteProduct(Long id){
 
         return product;
 }
-
-
-
-
 }
